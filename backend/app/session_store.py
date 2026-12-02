@@ -11,9 +11,9 @@ from typing import Any, Callable, Optional, Protocol
 import psycopg2
 from psycopg2 import extras, pool as pg_pool, sql
 
-from backend.app.config import Settings
-from backend.app.pruning import normalize_to_pairs
-from backend.app.schemas import ContextMetadata, Message, Role
+from .config import Settings
+from .pruning import normalize_to_pairs
+from .schemas import ContextMetadata, Message, Role
 
 _PG_IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 

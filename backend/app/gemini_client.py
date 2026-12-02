@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from typing import Any, AsyncIterator, Awaitable, Callable, Optional, TypeVar
 from google import genai
 from google.genai import types
-from backend.app.config import Settings, get_settings
-from backend.app.schemas import Message, Role
+from .config import Settings, get_settings
+from .schemas import Message, Role
 
 try:
     import truststore

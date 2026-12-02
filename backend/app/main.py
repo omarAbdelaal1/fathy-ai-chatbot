@@ -3,11 +3,11 @@ from contextlib import asynccontextmanager
 from typing import Optional
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.app.config import Settings, get_settings
-from backend.app.gemini_client import GeminiService
-from backend.app.routes import router
-from backend.app.session_manager import SessionManager
-from backend.app.session_store import SessionStore, create_session_store
+from .config import Settings, get_settings
+from .gemini_client import GeminiService
+from .routes import router
+from .session_manager import SessionManager
+from .session_store import SessionStore, create_session_store
 
 
 async def session_sweep_worker(manager: SessionManager, interval_seconds: int = 60):

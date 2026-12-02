@@ -5,8 +5,8 @@ from contextlib import suppress
 from typing import Any, Optional
 from fastapi import APIRouter, Request, status
 from fastapi.responses import JSONResponse, StreamingResponse
-from backend.app.config import Settings
-from backend.app.gemini_client import (
+from .config import Settings
+from .gemini_client import (
     ContextOverflowError,
     EmptyOutputError,
     GeminiService,
@@ -18,8 +18,8 @@ from backend.app.gemini_client import (
     SafetyBlockedError,
     TokenBudgetExhaustedError,
 )
-from backend.app.pruning import prune_history_fifo_with_count_async
-from backend.app.schemas import (
+from .pruning import prune_history_fifo_with_count_async
+from .schemas import (
     ContextMetadata,
     CreateSessionResponse,
     ErrorDetail,
@@ -30,13 +30,13 @@ from backend.app.schemas import (
     SendMessageResponse,
     SessionSnapshotResponse,
 )
-from backend.app.session_manager import (
+from .session_manager import (
     RequestLedgerEntry,
     SessionCapacityExceededError,
     SessionManager,
     SessionState,
 )
-from backend.app.session_store import SessionStoreError
+from .session_store import SessionStoreError
 
 
 def _error_payload(

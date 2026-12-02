@@ -1,5 +1,5 @@
 from typing import Callable, Awaitable
-from backend.app.schemas import Message, Role
+from .schemas import Message, Role
 
 
 def normalize_to_pairs(history: list[Message]) -> list[Message]:
